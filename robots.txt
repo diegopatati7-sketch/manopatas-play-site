@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manopatasplay.com.br/sitemap.xml

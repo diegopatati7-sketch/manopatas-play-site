@@ -1044,20 +1044,8 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
             </span>
             <span class="count-note">Filme da Noite · hoje às 18h · Horário de Brasília</span>
           </div>
-          <div class="reminder-box" role="note" aria-label="Lembrete do Filme da Noite, todo dia às 18h">
-            <span class="ric"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
-            <div style="flex:1;min-width:14rem">
-              <p class="reminder-title">Lembrete: todo dia às 18h tem Filme da Noite</p>
-              <p class="reminder-text">Salva o site nos favoritos e <strong>volta todo dia às 18h</strong> — filme novo, série nova e os jogos do dia, sem repetir no mês. Chama a família, prepara a pipoca e aperta o play com a gente.</p>
-            </div>
-          </div>
         </div>
       </div>
-      <div class="vote-box">
-        <h4>Filme da Noite — vote no estilo do filme das 18h</h4>
-        <p class="vs">Escolha o estilo que você mais quer ver na sessão das 18h. O voto fica só neste navegador, na hora.</p>
-        <div class="vote-grid" id="voteGrid" role="group" aria-label="Opções de voto de estilo para o Filme da Noite"></div>
-        <p class="vote-total" id="voteTotal" aria-live="polite">0 votos até agora. Vote para ver o resultado aqui.</p>
       </div>
     </div>
 
@@ -1683,44 +1671,6 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
     cd.textContent = p(h)+":"+p(m)+":"+p(s);
   }
   tick(); setInterval(tick, 1000);
-
-  /* Votação do Filme da Noite — só neste navegador, em memória */
-  var OPTIONS = ["Um filme de ação","Um filme de comédia","Um filme de terror","Um filme de Natal"];
-  var votes = {}; OPTIONS.forEach(function(o){ votes[o]=0; });
-  var myVote = null;
-  var grid = document.getElementById("voteGrid");
-  var totalEl = document.getElementById("voteTotal");
-  function totalVotes(){ var t=0; for(var k in votes) t+=votes[k]; return t; }
-  function renderVotes(){
-    grid.innerHTML = "";
-    var total = totalVotes();
-    OPTIONS.forEach(function(opt){
-      var count = votes[opt];
-      var pct = total>0 ? Math.round(count/total*100) : 0;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "vote-btn" + (myVote===opt ? " mine" : "");
-      btn.setAttribute("aria-label", "Votar em " + opt);
-      btn.setAttribute("aria-pressed", myVote===opt ? "true" : "false");
-      var bar = document.createElement("span"); bar.className="bar"; bar.setAttribute("aria-hidden","true"); bar.style.width = pct+"%";
-      var row = document.createElement("span"); row.className="row";
-      var lbl = document.createElement("span"); lbl.className="lbl"; lbl.textContent = (myVote===opt ? "✓ " : "") + opt;
-      var cnt = document.createElement("span"); cnt.className="cnt"; cnt.textContent = count + (count===1?" voto":" votos") + " · " + pct + "%";
-      row.appendChild(lbl); row.appendChild(cnt);
-      btn.appendChild(bar); btn.appendChild(row);
-      btn.addEventListener("click", function(){
-        if(myVote && votes[myVote]>0) votes[myVote]--;
-        myVote = opt; votes[opt]++;
-        renderVotes();
-      });
-      grid.appendChild(btn);
-    });
-    var t = totalVotes();
-    totalEl.textContent = myVote
-      ? "Seu voto foi para “"+myVote+"”. Total neste navegador: "+t+(t===1?" voto.":" votos.")
-      : (t===0 ? "0 votos até agora. Vote para ver o resultado aqui." : t+(t===1?" voto":" votos")+" até agora.");
-  }
-  renderVotes();
 
   /* Formulário de teste grátis -> WhatsApp */
   var testForm = document.getElementById("testForm");

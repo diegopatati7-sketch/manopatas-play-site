@@ -645,6 +645,17 @@ input.inp,select.inp{background:#04154a;border:1px solid #33c1ff;color:#fff}
 input.inp:focus,select.inp:focus{border-color:#ffe600;box-shadow:0 0 0 3px rgba(255,230,0,.35)}
 footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px solid #ffe600}
 @media(max-width:480px){.hero h1{letter-spacing:-.01em}}
+
+/* === Nova primeira vista aprovada 25/12 === */
+.hero h1{text-transform:none;letter-spacing:-.02em}
+.hero .lead{font-size:1.125rem}
+.hero-ctas{flex-direction:column;align-items:stretch}
+.hero-ctas .btn{width:100%;padding:1rem 1.25rem;font-size:1.05rem;border-radius:.9rem;text-align:center}
+.hero-checks{margin-top:1.1rem}
+.hero-stats{grid-template-columns:1fr 1fr}
+.hero-renew{margin-top:1rem}
+.hero-renew .btn{width:100%;padding:.85rem 1.25rem;text-align:center}
+@media(min-width:640px){.hero-ctas{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -685,44 +696,23 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
   <div class="hero-grid">
     <div>
       <p class="pill"><span class="dot" aria-hidden="true"></span> Teste grátis disponível agora</p>
-      <h1>Seu entretenimento. Um só lugar. <span class="hl">Aperte o play!</span></h1>
-      <p class="lead">Canais ao vivo, futebol, filmes e séries reunidos em uma única assinatura — na sua TV, no celular, no tablet ou no computador, com ativação acompanhada pelo WhatsApp e suporte humanizado, de pessoa de verdade.</p>
-      <div class="price-row">
-        <span class="price-big">R$ 15</span>
-        <span class="price-note">por mês, no plano mensal</span>
-      </div>
-      <div class="hero-stats" aria-label="Destaques do Manopatas Play">
-        <div class="hero-stat"><strong>+45 <span>mil</span></strong><small>conteúdos entre canais, filmes e séries</small></div>
-        <div class="hero-stat"><strong>R$ 15<span>/mês</span></strong><small>planos a partir deste valor, no Pix ou cartão</small></div>
-        <div class="hero-stat"><strong>4<span>h</span></strong><small>de teste grátis para conhecer antes de assinar</small></div>
-      </div>
-      <div class="hero-highlights" aria-label="Teste grátis e planos em destaque na primeira tela">
-        <div class="hh-item hh-test">
-          <strong>Teste grátis de 4 horas</strong>
-          <span>Peça pelo WhatsApp e teste canais, filmes e séries antes de assinar — sem compromisso e sem pagar nada para testar.</span>
-        </div>
-        <div class="hh-item hh-plans">
-          <span class="hh-label">Planos para todo bolso</span>
-          <strong>A partir de R$ 15/mês</strong>
-          <span class="hh-list">Mensal R$ 15 · Trimestral R$ 45 · Semestral R$ 80 · Anual R$ 150 + 1 mês grátis — Pix ou cartão.</span>
-        </div>
-      </div>
+      <h1>Filme, série e canais ao vivo por <span class="hl">R$ 15/mês</span></h1>
+      <p class="lead">Teste grátis de 4 horas, sem compromisso. Ativação pelo WhatsApp — aqui tu tem um mano.</p>
       <div class="hero-ctas">
-        <a class="btn btn-accent" href="#teste">Pedir teste grátis
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a class="btn btn-wa" href="https://wa.me/5575991951270?text=Quero%20renovar%20meu%20acesso" target="_blank" rel="noreferrer" aria-label="Quero renovar meu acesso no WhatsApp — para quem já é cliente">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
-          Se seu acesso venceu, clica aqui para renovar
-        </a>
+        <a class="btn btn-wa" href="https://wa.me/5575991951270?text=Opa!%20Tudo%20certo%3F%20Bem-vindo%20ao%20Manopatas%20Play!%20Quer%20liberar%20seu%20teste%20gr%C3%A1tis%20agora%20para%20conhecer%20nossos%20canais%2C%20filmes%20e%20s%C3%A9ries%3F%20Me%20diz%20qual%20sua%20TV%20ou%20aparelho%20que%20j%C3%A1%20te%20mando%20o%20passo%20a%20passo!" target="_blank" rel="noreferrer">Pedir teste grátis de 4 horas</a>
         <a class="btn btn-ghost" href="#planos">Ver planos</a>
       </div>
-      <p style="margin:.75rem 0 0;font-size:.875rem;color:var(--dim)">Já é cliente? Se seu acesso venceu, use o botão acima para renovar direto no WhatsApp.</p>
       <ul class="hero-checks">
-        <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pix e cartão de crédito</li>
-        <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Ativação rápida</li>
-        <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Suporte completo</li>
+        <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pix ou cartão</li>
+        <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> TV, celular e computador</li>
       </ul>
+      <div class="hero-stats" aria-label="Destaques do Manopatas Play">
+        <div class="hero-stat"><strong>+45 mil</strong><small>conteúdos entre canais, filmes e séries</small></div>
+        <div class="hero-stat"><strong><span>4h</span></strong><small>de teste grátis pra conhecer antes de assinar</small></div>
+      </div>
+      <div class="hero-renew">
+        <a class="btn btn-ghost" href="https://wa.me/5575991951270?text=Quero%20renovar%20meu%20acesso" target="_blank" rel="noreferrer" aria-label="Quero renovar meu acesso no WhatsApp — para quem já é cliente">Se seu acesso venceu, clica aqui para renovar</a>
+      </div>
     </div>
     <div class="card devices">
       <div class="devices-head">

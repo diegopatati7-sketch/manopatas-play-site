@@ -853,6 +853,16 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
               <option value="">Selecione o sistema do celular</option><option>Android</option><option>iPhone/iOS</option>
             </select>
           </div>
+          <div>
+            <label class="lbl" for="t-referred">Foi indicado por alguém?</label>
+            <select class="inp" id="t-referred" name="referred">
+              <option>Não</option><option>Sim</option>
+            </select>
+          </div>
+          <div id="referredByWrap" hidden>
+            <label class="lbl" for="t-referred-by">Quem te indicou?</label>
+            <input class="inp" id="t-referred-by" name="referred-by" type="text" placeholder="Nome de quem te indicou">
+          </div>
           <p class="form-error" id="tError" role="alert" hidden></p>
           <button class="btn btn-accent" type="submit" style="width:100%">Pedir meu teste grátis no WhatsApp
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1704,6 +1714,16 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
   }
   tDevice.addEventListener("change", syncPhoneOs);
   syncPhoneOs();
+  var tReferred = document.getElementById("t-referred");
+  var referredByWrap = document.getElementById("referredByWrap");
+  var tReferredBy = document.getElementById("t-referred-by");
+  function syncReferred(){
+    var yes = tReferred.value === "Sim";
+    referredByWrap.hidden = !yes;
+    if(!yes){ tReferredBy.value = ""; }
+  }
+  tReferred.addEventListener("change", syncReferred);
+  syncReferred();
   testForm.addEventListener("submit", function(e){
     e.preventDefault();
     var name = document.getElementById("t-name").value.trim();
@@ -1728,8 +1748,14 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
       if(!os){ showErr(tError, "Selecione o sistema do seu celular para a gente te mandar o passo a passo certo."); return; }
       deviceLabel = "Celular " + os;
     }
+    var referredPart = "";
+    if(tReferred.value === "Sim"){
+      var referredBy = tReferredBy.value.trim();
+      if(referredBy.length < 2){ showErr(tError, "Escreva o nome de quem te indicou."); return; }
+      referredPart = " Fui indicado por " + referredBy + ".";
+    }
     showErr(tError, "");
-    var msg = "Opa! Sou " + name + ", pedi o teste grátis pelo site do Manopatas Play. Meu WhatsApp é " + whats + ", meu aparelho é " + deviceLabel + " e tenho interesse no plano " + plan + ". Pode liberar meu teste?";
+    var msg = "Opa! Sou " + name + ", pedi o teste grátis pelo site do Manopatas Play. Meu WhatsApp é " + whats + ", meu aparelho é " + deviceLabel + " e tenho interesse no plano " + plan + "." + referredPart + " Pode liberar meu teste?";
     window.open(waLink(msg), "_blank");
   });
 

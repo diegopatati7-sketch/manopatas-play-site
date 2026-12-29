@@ -690,6 +690,19 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
 .vs-includes{margin-top:1rem;padding:1.2rem;border:2px solid #ffe600;border-radius:1.1rem;background:linear-gradient(180deg,#1a4fc4,#0a2470)}
 .vs-includes h3{margin:0 0 .8rem;color:#ffe600;text-transform:uppercase;font-size:1rem}
 .simple-compare .sc-card{padding:1.5rem}.simple-compare .sc-brand{font-size:1.625rem}.simple-compare .sc-price{font-size:3.25rem}.simple-compare .sc-list{font-size:1rem}
+
+/* Comparação prévia aprovada 29/12 */
+.cmp-net{background:linear-gradient(180deg,#102048,#0a1738);border:1px solid #4664a0;border-radius:1.1rem;padding:1.25rem;opacity:.96}
+.cmp-net .cmp-tag{color:#a0bee6}
+.cmp-tag{margin:0 0 .5rem;font-size:.75rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.cmp-net-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.cmp-net-name{font-size:2rem;font-weight:900;color:#ff4d6d}
+.cmp-net-price{font-size:1.6rem;font-weight:900;color:#fff}
+.cmp-vs{width:4.2rem;height:4.2rem;margin:-1.1rem auto;position:relative;z-index:2;border-radius:50%;background:#ffe600;color:#141000;border:6px solid #04154a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.35rem;box-shadow:0 12px 28px rgba(0,0,0,.5)}
+.cmp-mano{background:linear-gradient(180deg,#1a4fc4,#0a2470);border:2px solid #ffe600;border-radius:1.1rem;padding:1.6rem 1.25rem;box-shadow:0 22px 50px rgba(0,60,220,.5),0 0 36px rgba(0,163,255,.4)}
+.cmp-mano .cmp-tag{color:#ffe600}
+.cmp-mano-name{font-size:2.2rem;font-weight:900;color:#fff;line-height:1.1}
+.cmp-mano-price{font-size:3rem;font-weight:900;color:#ffe600;line-height:1.1;margin:.5rem 0}
 </style>
 </head>
 <body>
@@ -790,53 +803,50 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
     <p class="eyebrow">Comparação</p>
     <h2 class="title">Manopatas Play vs Netflix (plano mais barato)</h2>
     <p class="sub">Só na Netflix você paga R$ 25,90 por mês no plano básico com anúncios e só tem o catálogo dela. Aqui no Manopatas Play, por R$ 15 por mês, você tem tudo isso — sem anúncios.</p>
-    <div class="simple-compare" style="grid-template-columns:1fr">
-      <article class="sc-card" aria-label="Netflix, plano básico com anúncios">
-        <p class="sc-brand sc-brand--netflix">Netflix</p>
+    <div>
+      <article class="cmp-net" aria-label="Netflix, plano mais barato">
+        <p class="cmp-tag">Comparando com</p>
+        <div class="cmp-net-row"><span class="cmp-net-name">Netflix</span><span class="cmp-net-price">R$ 25,90/mês</span></div>
         <p class="sc-plan">Plano mais barato: básico com anúncios</p>
-        <p class="sc-price">R$ 25,90 <small>/mês</small></p>
-        <ul class="sc-list">
-          <li class="is-bad">✕ Com anúncios</li>
-          <li>✓ Só o catálogo da Netflix</li>
-          <li>✓ R$ 25,90 por mês</li>
-        </ul>
+        <ul class="sc-list"><li class="is-bad">✕ Com anúncios &nbsp; ✕ Só o catálogo dela</li></ul>
       </article>
-      <article class="sc-card sc-card--highlight" aria-label="Manopatas Play">
-        <p class="sc-brand">Manopatas Play</p>
-        <p class="sc-plan">Plano completo</p>
-        <p class="sc-price">R$ 15 <small>/mês</small></p>
+      <div class="cmp-vs" aria-hidden="true">VS</div>
+      <article class="cmp-mano" aria-label="Manopatas Play">
+        <p class="cmp-tag">O produto é esse</p>
+        <p class="cmp-mano-name">Manopatas Play</p>
+        <p class="cmp-mano-price">R$ 15/mês</p>
         <ul class="sc-list">
           <li>✓ Sem anúncios</li>
-          <li>✓ Mais conteúdo: canais ao vivo, filmes, séries e futebol</li>
-          <li>✓ Tudo em uma só conta, sem pagar vários aplicativos</li>
+          <li>✓ Canais ao vivo, filmes, séries e futebol</li>
+          <li>✓ Tudo em uma só conta</li>
         </ul>
         <div class="sc-includes">
           <p class="sc-includes-title">Aqui você tem tudo isso:</p>
           <ul class="sc-names" aria-label="Catálogos e conteúdos inclusos no Manopatas Play">
-            <li>Netflix</li>
-            <li>Amazon</li>
-            <li>Paramount</li>
-            <li>Globoplay</li>
-            <li>Max</li>
-            <li>Discovery Plus</li>
-            <li>Disney Plus</li>
-            <li>Mexicanas</li>
-            <li>Lionsgate</li>
-            <li>Novelas</li>
-            <li>Pluto TV</li>
-            <li>Turcas</li>
-            <li>Dorama</li>
-            <li>SBT</li>
-            <li>Star Plus</li>
-            <li>Funimation</li>
-            <li>Apple TV Plus</li>
-            <li>Brasil Paralelo</li>
-            <li>Claro Vídeo</li>
-            <li>Crunchyroll</li>
-            <li>DirecTV</li>
-            <li>Docu</li>
-            <li>AMC Plus</li>
-            <li>Premiere</li>
+          <li>Netflix</li>
+          <li>Amazon</li>
+          <li>Paramount</li>
+          <li>Globoplay</li>
+          <li>Max</li>
+          <li>Discovery Plus</li>
+          <li>Disney Plus</li>
+          <li>Mexicanas</li>
+          <li>Lionsgate</li>
+          <li>Novelas</li>
+          <li>Pluto TV</li>
+          <li>Turcas</li>
+          <li>Dorama</li>
+          <li>SBT</li>
+          <li>Star Plus</li>
+          <li>Funimation</li>
+          <li>Apple TV Plus</li>
+          <li>Brasil Paralelo</li>
+          <li>Claro Vídeo</li>
+          <li>Crunchyroll</li>
+          <li>DirecTV</li>
+          <li>Docu</li>
+          <li>AMC Plus</li>
+          <li>Premiere</li>
           </ul>
         </div>
         <p class="sc-disclaimer">Os nomes acima são referências aos catálogos e tipos de conteúdo que você encontra reunidos no Manopatas Play. Não são assinaturas individuais dessas plataformas e não existe parceria ou vínculo oficial com elas.</p>

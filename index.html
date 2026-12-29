@@ -656,6 +656,19 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
 .hero-renew{margin-top:1rem}
 .hero-renew .btn{width:100%;padding:.85rem 1.25rem;text-align:center}
 @media(min-width:640px){.hero-ctas{flex-direction:column}}
+/* Comparação lado a lado 29/12: cara de comparação na primeira vista */
+.simple-compare{position:relative;grid-template-columns:1fr 1fr;gap:.65rem;align-items:start}
+.simple-compare .sc-card{padding:1rem .8rem}
+.simple-compare .sc-brand{font-size:1.15rem}
+.simple-compare .sc-plan{font-size:.8rem;line-height:1.35}
+.simple-compare .sc-price{font-size:1.65rem;margin-top:.7rem}
+.simple-compare .sc-price small{font-size:.75rem}
+.simple-compare .sc-list{font-size:.82rem;line-height:1.45}
+.sc-side{display:inline-block;margin:0 0 .55rem;padding:.22rem .55rem;border-radius:999px;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);color:#dbeafe}
+.sc-card--highlight .sc-side{background:#ffe600;color:#1a1200}
+.sc-vs{position:absolute;left:50%;top:3.2rem;transform:translate(-50%,-50%);z-index:3;width:3rem;height:3rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffe600;color:#1a1200;font-weight:900;font-size:1rem;border:3px solid #04154a;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.simple-compare .sc-includes,.simple-compare .sc-disclaimer{grid-column:1/-1}
+@media(min-width:768px){.simple-compare{gap:1rem}.simple-compare .sc-card{padding:1.75rem}.simple-compare .sc-brand{font-size:1.625rem}.simple-compare .sc-price{font-size:3.25rem}.simple-compare .sc-list{font-size:1rem}.sc-vs{width:3.6rem;height:3.6rem;font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -753,11 +766,13 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
 
   <!-- COMPARAÇÃO SIMPLES: NETFLIX X MANOPATAS PLAY -->
   <section aria-label="Comparação entre Netflix e Manopatas Play">
-    <p class="eyebrow">Comparação simples</p>
-    <h2 class="title">Netflix básica ou Manopatas Play?</h2>
+    <p class="eyebrow">Bate o olho e compara</p>
+    <h2 class="title">Comparação: Netflix básica × Manopatas Play</h2>
     <p class="sub">Só na Netflix você paga R$ 25,90 por mês no plano básico com anúncios e só tem o catálogo dela. Aqui no Manopatas Play, por R$ 15 por mês, você tem tudo isso — sem anúncios.</p>
     <div class="simple-compare">
+      <span class="sc-vs" aria-hidden="true">VS</span>
       <article class="sc-card" aria-label="Netflix, plano básico com anúncios">
+        <p class="sc-side">De um lado</p>
         <p class="sc-brand sc-brand--netflix">Netflix</p>
         <p class="sc-plan">Plano básico com anúncios</p>
         <p class="sc-price">R$ 25,90 <small>/mês</small></p>
@@ -768,6 +783,7 @@ footer.site{background:linear-gradient(180deg,#04154a,#01040f);border-top:3px so
         </ul>
       </article>
       <article class="sc-card sc-card--highlight" aria-label="Manopatas Play">
+        <p class="sc-side">Do outro, o Mano</p>
         <p class="sc-brand">Manopatas Play</p>
         <p class="sc-plan">Plano completo</p>
         <p class="sc-price">R$ 15 <small>/mês</small></p>
